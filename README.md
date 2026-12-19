@@ -1,13 +1,86 @@
+# CPZ BASIC（非公式ベアメタル BASIC インタプリタ）
+
+公式にオープンソース化された **IchigoJam_BASIC** コア（MIT
+ライセンス）を使った BASIC インタプリタを、ベアメタル
+（OSなし）で複数のハードウェアへ移植したプロジェクトです。
+製品名は **CPZ BASIC** で、製品名・起動タイトルに「IchigoJam」の
+語は使っていません。
+
+> **本プロジェクトは非公式の個人移植です。** 株式会社 jig.jp および
+> M5Stack、Raspberry Pi Ltd とは関係ありません。
+> 「IchigoJam」は、株式会社 jig.jp の登録商標です。
+
+## 対応機種
+
+| ボード | 起動タイトル | カーネル | 移植ディレクトリ | SDカードファイル一式 |
+|---|---|---|---|---|
+| M5Stack CardputerZero | CPZ BASIC 1.0.0 | `kernel8.img`（64ビット） | `cardputerzero-basic/` | `boot/`（ファームは同梱なし、下記参照） |
+| Raspberry Pi Zero 2 W | CPZ BASIC Zero2 1.0.0 | `kernel8.img`（64ビット） | `zero2-basic/` | `boot/zero2/`・[zip](boot/cpz-basic-zero2-sd.zip) |
+| Raspberry Pi Zero W（初代） | CPZ BASIC ZeroW 1.0.0 | `kernel.img`（32ビット） | `zerow-basic/` | `boot/zerow/`・[zip](boot/cpz-basic-zerow-sd.zip) |
+
+- **Zero 2 W 版と初代 Zero W 版のカーネルに互換性はありません。**
+  初代 Zero W の ARM11 コアは 64 ビット（AArch64）命令を実行できず、
+  Zero 2 W 用の `kernel8.img` は永久に虹色画面のままになります。
+  ボードの確認は、動作する OS 上で `cat /proc/device-tree/model`
+- SD カードへの書き込みは、対応する zip を展開して**カードの
+  ルート直下にコピーするだけ**です（FAT32）。起動しないときの
+  切り分け用テストカーネルは `boot/test/` にあります
+  （Zero 2 W は `kernel8-`、初代 Zero W は `kernel32-`）
+
+## ドキュメント
+
+| ドキュメント | 内容 |
+|---|---|
+| [docs/CPZ-BASIC-ZeroW-マニュアル.md](docs/CPZ-BASIC-ZeroW-マニュアル.md) | **ユーザーマニュアル**（Zero W / Zero 2 W 共通。操作・GPIO・トラブルシューティング） |
+| [docs/README-zero2.md](docs/README-zero2.md) | Zero 2 W 版の技術文書（ビルド・GPIO割当・CardputerZero版との違い） |
+| [docs/README-zerow.md](docs/README-zerow.md) | 初代 Zero W 版の技術文書 |
+| [docs/CHANGES.md](docs/CHANGES.md) | 修正点一覧（移植内容・デバッグ経緯） |
+| [docs/CPZ-BASIC命令表.txt](docs/CPZ-BASIC命令表.txt) | コマンドリファレンス（CardputerZero 版基準） |
+
+ライセンスは構成要素ごとに異なります（本 README 末尾の
+「ライセンス」節と `licenses/` を参照）。
+
+## ファームウェアについて
+
+- **Zero 2 W 版 / 初代 Zero W 版**: Raspberry Pi 公式ファームウェア
+  （`bootcode.bin` / `start.elf` / `fixup.dat`、機種 DTB）を
+  Circle 51.1 の動作確認版に固定して `boot/zero2/`・`boot/zerow/`
+  に同梱しています（再配布は `licenses/LICENCE.broadcom`、DTB は
+  `licenses/COPYING.linux` に従います）
+- **CardputerZero 版**: M5Stack 自家ビルドの `start.elf` /
+  `fixup.dat` は再配布条件が公表されていないため**同梱していません**。
+  公式 OS イメージから取り出してください（下記の詳細を参照）
+
+## ソースの取得とビルド
+
+```
+./fetch_sources.sh
+```
+
+で依存ツリー（Circle 51.1.1 ×2ツリー、IchigoJam_BASIC）を固定版で
+取得します。ビルドの詳細は各ドキュメントを参照してください
+（CardputerZero / Zero 2 W は `circle` を
+`configure -r 3 -p aarch64-none-elf-` で、初代 Zero W は
+`circle-rpi1` を `configure -r 1 -p arm-none-eabi-` でビルドし、
+各移植ディレクトリで `make`）。
+
+## 変更履歴
+
+- 2026-12-19: Raspberry Pi Zero 2 W 向け移植（`zero2-basic/`）と
+  初代 Zero W 向け移植（`zerow-basic/`）を追加。起動診断画面、
+  40ピン GPIO 対応、HDMI サウンド、公式ファームウェア同梱
+  （詳細は [docs/CHANGES.md](docs/CHANGES.md)）
+
+---
+
 # CPZ BASIC（CardputerZero向け非公式移植）
+
+以下は CardputerZero 版の詳細です。
 
 M5Stack **CardputerZero**（SoC は Raspberry Pi CM0）向けに、公式に
 オープンソース化された IchigoJam_BASIC コアを使った BASIC インタプリタを
 ベアメタル（OSなし）で移植したものです。製品名は **CPZ BASIC** で、
 製品名・起動タイトルに「IchigoJam」の語は使っていません。
-
-> **本プロジェクトは非公式の個人移植です。** 株式会社 jig.jp および
-> M5Stack とは関係ありません。
-> 「IchigoJam」は、株式会社 jig.jp の登録商標です。
 
 ## 概要
 

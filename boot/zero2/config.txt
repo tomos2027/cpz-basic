@@ -1,0 +1,19 @@
+# Raspberry Pi Zero 2 W (BCM2710A1, AArch64) - CPZ BASIC Zero2
+# Same settings as Circle's boot/config64.txt / the CardputerZero
+# port's boot/config.txt (arm_64bit, kernel_address and
+# initial_turbo from it, kernel=kernel8.img for the [pi3] class,
+# which the Zero 2 W belongs to).
+# bootcode.bin / start.elf / fixup.dat are the official Raspberry
+# Pi firmware files at the revision Circle 51.1 was tested with
+# (unlike the CardputerZero, no M5Stack-specific builds are
+# needed), and bcm2710-rpi-zero-2-w.dtb (or bcm2710-rpi-zero-2.dtb)
+# is the model DTB from the official firmware. The firmware
+# selects the model-specific DTB by file name automatically, so no
+# device_tree= line is needed here.
+# enable_uart=1 keeps the UART0 (GPIO14/15) clock stable so the
+# kernel's serial log (115200 8N1) is readable for debugging.
+arm_64bit=1
+kernel_address=0x80000
+initial_turbo=0
+enable_uart=1
+kernel=kernel8.img

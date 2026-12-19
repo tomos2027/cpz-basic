@@ -1,0 +1,16 @@
+# Raspberry Pi Zero W (original, BCM2835/ARMv6, 32-bit) - CPZ BASIC ZeroW
+# Based on Circle's boot/config32.txt. The ARM11 core has no AArch64
+# support, so this is a 32-bit kernel.img (NOT kernel8.img - a
+# kernel8.img can never run on this board).
+# bootcode.bin / start.elf / fixup.dat are the official Raspberry
+# Pi firmware files at the revision Circle 51.1 was tested with
+# (circle/boot/Makefile pinned commit), and bcm2708-rpi-zero-w.dtb
+# is the model DTB from the official firmware. The firmware selects
+# the model-specific DTB by file name automatically, so no
+# device_tree= line is needed here.
+# enable_uart=1 keeps the UART0 (GPIO14/15) clock stable so the
+# kernel's serial log (115200 8N1) is readable for debugging.
+arm_64bit=0
+initial_turbo=0
+enable_uart=1
+kernel=kernel.img

@@ -1,4 +1,8 @@
 CPZ BASIC リファレンス（CardputerZero向け非公式移植）
+※Raspberry Pi Zero W / Zero 2 W 向け版のコマンド一覧は
+docs/CPZ-BASIC-ZeroW-マニュアル.md を参照（Grove/PbHub・内蔵
+キーボード等がヘッダ GPIO・USB キーボードに読み替わる以外は、
+本表の MML 拡張・SAVE/LOAD 仕様は共通です）。
 IchigoJam-P（IchigoJam BASIC）に対して変更・追加・削除した命令等の一覧
 書式は IchigoJam BASIC リファレンス（公式命令表）に準拠：カテゴリ分け、列は「コマンド／解説／例」、
 コマンド欄は「書式 / 読み」、省略可能な引数は {} で表す。

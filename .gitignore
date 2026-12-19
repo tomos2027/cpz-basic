@@ -1,5 +1,6 @@
 # Upstream trees fetched by fetch_sources.sh (not vendored)
 /circle/
+/circle-rpi1/
 /ichigojam-firm/
 
 # Build artifacts
@@ -9,15 +10,23 @@
 *.lst
 *.map
 kernel8.img
-# ...except the prebuilt binary shipped in boot/
+kernel.img
+# ...except the prebuilt binaries shipped in boot/
 !/boot/kernel8.img
+!/boot/zero2/kernel8.img
+!/boot/zerow/kernel.img
 
-# Boot firmware binaries are never committed to this repository
-# (see README: obtain them from the official M5Stack OS image)
-start.elf
-fixup.dat
-bootcode.bin
-*.dtb
+# The CardputerZero boot firmware (M5Stack-specific builds) is
+# never committed: its redistribution conditions are unpublished,
+# so obtain those files from the official M5Stack OS image.
+# The Zero2 / ZeroW packages ship the official Raspberry Pi
+# firmware instead (freely redistributable under
+# licenses/LICENCE.broadcom), so files under boot/zero2/ and
+# boot/zerow/ are committed deliberately.
+/start.elf
+/fixup.dat
+/bootcode.bin
+/bcm2710-rpi-cm0.dtb
 
 # Internal notes (not part of the public repository)
 PUBLISH_CHECKLIST.md
